@@ -85,7 +85,10 @@ if ( $affiliate_helper->ddwcaf_is_user_affiliate( $user_id ) ) {
         <h4><?php esc_html_e( 'You\'re just 1 step away from becoming an affiliate so kindly provide us the following details to proceed.', 'affiliates-for-woocommerce' ); ?></h4>
 
         <form method="post" class="woocommerce-form woocommerce-form-register register">
-            <?php $affiliate_helper->ddwcaf_display_affiliate_registration_fields(); ?>
+            <?php
+            $affiliate_helper->ddwcaf_display_affiliate_registration_fields();
+            do_action( 'ddwcaf_after_registration_fields_on_become_an_affiliate' );
+            ?>
             <p class="woocommerce-form-row form-row">
                 <?php wp_nonce_field( 'ddwcaf_nonce_action', 'ddwcaf_nonce' ); ?>
                 <button type="submit" class="woocommerce-Button woocommerce-button button<?php echo esc_attr( wc_wp_theme_get_element_class_name( 'button' ) ? ' ' . wc_wp_theme_get_element_class_name( 'button' ) : '' ); ?> woocommerce-form-register__submit" name="ddwcaf_affiliate_info_submit" value="<?php esc_attr_e( 'Become an Affiliate', 'affiliates-for-woocommerce' ); ?>"><?php esc_html_e( 'Become an Affiliate', 'affiliates-for-woocommerce' ); ?></button>

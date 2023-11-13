@@ -15,7 +15,7 @@ global $ddwcaf_configuration;
 
 	<?php if ( 'both' === $ddwcaf_configuration[ 'affiliate_registration_form_shortcode_content' ] ) : ?>
 
-	<div class="u-columns col2-set" id="customer_login">
+	<div class="u-columns col2-set ddwcaf-affiliate-login" id="customer_login">
 
 		<div class="u-column1 col-1">
 

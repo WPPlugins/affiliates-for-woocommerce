@@ -5,16 +5,18 @@
  * Plugin URI: https://devdiggers.com/woocommerce-extensions/?utm_source=Affiliates for WooCommerce Plugin&utm_medium=Plugins List&utm_campaign=WooCommerce Extensions
  * Author: DevDiggers
  * Author URI: https://devdiggers.com/
- * Version: 1.0.0
+ * Version: 1.0.1
  * Text Domain: affiliates-for-woocommerce
  * Domain Path: /i18n
  * WC requires at least: 5.0.0
- * WC tested up to: 7.6.x
+ * WC tested up to: 8.2.2
  * WP requires at least: 5.0.0
- * WP tested up to: 6.2.x
+ * WP tested up to: 6.4.1
+ *
+ * @package Affiliates for WooCommerce
  */
 
-#ddwcaf: Affiliates for WooCommerce
+// ddwcaf: Affiliates for WooCommerce.
 
 use DDWCAffiliates\Includes\DDWCAF_File_Handler;
 

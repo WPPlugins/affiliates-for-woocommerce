@@ -133,7 +133,7 @@ if ( ! class_exists( 'DDWCAF_Affiliate_Helper' ) ) {
 
 			$this->ddwcaf_update_affiliate_info_data( $user_id, $data );
 
-			if ( empty( $this->ddwcaf_get_affiliate_status( $user_id ) ) ) {
+			if ( empty( get_user_meta( $user_id, '_ddwcaf_affiliate_status', true ) ) ) {
 				$this->ddwcaf_update_affiliate_status( $user_id, $this->ddwcaf_configuration[ 'default_affiliate_status' ] );
 			}
 		}

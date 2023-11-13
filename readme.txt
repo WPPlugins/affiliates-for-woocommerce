@@ -2,9 +2,9 @@
 Contributors: devdiggers
 Tags: wordpress Affiliates for WooCommerce, WooCommerce Affiliate Marketing, Affiliate Program, Earn with WooCommerce, Boost Sales with Affiliates, Best Affiliate Platform, Partner with WooCommerce, Maximize Earnings, Increase Revenue with Affiliates, WooCommerce Partner Program, Monetize Your Website with Affiliates for WooCommerce, Marketing Collaboration, Commission, Referral System, Affiliate Networking
 Requires at least: 5.8
-Tested up to: 6.2.0
+Tested up to: 6.4.1
 Requires PHP: 7.2
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GNU/GPL for more info see license.txt included with plugin
 License URI: http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -98,6 +98,7 @@ Site owners have complete control over their affiliate program, including settin
 * Set different commission rates for different affiliates.
 * View the visit user IP address.
 * Configure advanced commission rules for specific products, categories and user roles.
+* Configure multi-level affiliate commission rules.
 * Create advanced affiliate registration form by adding unlimited fields.
 * Choose which fields can be edited by the affiliate later.
 * Advanced analytics and reports provided in the affiliate dashboard.
@@ -158,6 +159,10 @@ Visit [Affiliates for WooCommerce Documentation](https://devdiggers.com/affiliat
 For any queries, kindly connect with us from [DevDiggers Contact](https://devdiggers.com/contact/)
 
 == Changelog ==
+
+= 1.0.1 =
+Added compatibility with latest versions of WordPress and WooCommerce.
+Resolved security issues.
 
 = 1.0 =
 Initial release

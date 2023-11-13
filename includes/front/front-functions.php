@@ -422,23 +422,27 @@ if ( ! class_exists( 'DDWCAF_Front_Functions' ) ) {
 		public function ddwcaf_set_token_in_cookie( $token ) {
 			$cookie_token = ! empty( $_COOKIE[ $this->ddwcaf_configuration[ 'referral_cookie_name' ] ] ) ? sanitize_text_field( wp_unslash( $_COOKIE[ $this->ddwcaf_configuration[ 'referral_cookie_name' ] ] ) ) : '';
 
-			$affiliate_id = $this->affiliate_helper->ddwcaf_get_affiliate_id_by_token( $token );
-
-			if ( empty( $cookie_token ) && $cookie_token !== $token && $affiliate_id ) {
-				if ( $affiliate_id == get_current_user_id() ) {
-					return;
-				}
-
-				if ( ! empty( $this->ddwcaf_configuration[ 'referral_cookie_expires' ] ) ) {
-					$cookie_duration = DAY_IN_SECONDS * intval( $this->ddwcaf_configuration[ 'referral_cookie_expires' ] );
-				} else {
-					$cookie_duration = 15 * YEAR_IN_SECONDS;
-				}
-
-				return setcookie( $this->ddwcaf_configuration[ 'referral_cookie_name' ], $token, time() + (int) $cookie_duration, COOKIEPATH, COOKIE_DOMAIN, is_ssl(), true );
+			if ( $cookie_token === $token ) {
+				return;
 			}
 
-			return false;
+			if ( empty( $this->ddwcaf_configuration[ 'referral_cookie_change_allowed' ] ) && ! empty( $cookie_token ) ) {
+				return;
+			}
+
+			$affiliate_id = $this->affiliate_helper->ddwcaf_get_affiliate_id_by_token( $token );
+
+			if ( ! $affiliate_id ) {
+				return;
+			}
+
+			if ( ! empty( $this->ddwcaf_configuration[ 'referral_cookie_expires' ] ) ) {
+				$cookie_duration = DAY_IN_SECONDS * intval( $this->ddwcaf_configuration[ 'referral_cookie_expires' ] );
+			} else {
+				$cookie_duration = 15 * YEAR_IN_SECONDS;
+			}
+
+			return setcookie( $this->ddwcaf_configuration[ 'referral_cookie_name' ], $token, time() + (int) $cookie_duration, COOKIEPATH, COOKIE_DOMAIN, is_ssl(), true );
 		}
 
 		/**
