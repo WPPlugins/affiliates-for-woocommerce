@@ -1,15 +1,15 @@
 # Affiliates for WooCommerce
 **Contributors**: `DevDiggers`
 
-**Tags**: wordpress Affiliates for WooCommerce, WooCommerce Affiliate Marketing, Affiliate Program, Earn with WooCommerce, Boost Sales with Affiliates, Best Affiliate Platform, Partner with WooCommerce, Maximize Earnings, Increase Revenue with Affiliates, WooCommerce Partner Program, Monetize Your Website with Affiliates for WooCommerce, Marketing Collaboration, Commission, Referral System, Affiliate Networking
+**Tags**: Affiliates for WooCommerce, WooCommerce Affiliate Marketing, Affiliate Program, WooCommerce Partner Program, Affiliate Networking
 
 **WordPress**
   * `Requires at least: 5.0.0`
-  * `Tested up to: 6.4.1`
+  * `Tested up to: 6.5.2`
 
 **WooCommerce**
   * `Requires at least: 5.0.0`
-  * `Tested up to: 8.2.2`
+  * `Tested up to: 8.9.2`
 
 **License**: GNU/GPL for more info see license.txt included with plugin
 
@@ -147,6 +147,19 @@ For any queries, kindly connect with us from [DevDiggers Contact](https://devdig
 ## Changelog
 
 **= 1.1.0 =**
+```
+Added WooCommerce HPOS (High-Performance order storage) compatibility.
+Added compatibility with latest WordPress and WooCommerce.
+Resolved security issues.
+```
+
+**= 1.0.1 =**
+```
+Added compatibility with latest versions of WordPress and WooCommerce.
+Resolved security issues.
+```
+
+**= 1.0.0 =**
 ```
 Initial release
 ```
