@@ -1,15 +1,16 @@
 === Affiliates for WooCommerce - Boost your Earnings with Affiliate Marketing Program ===
 Contributors: devdiggers
 Tags: Affiliates for WooCommerce, WooCommerce Affiliate Marketing, Affiliate Program, WooCommerce Partner Program, Affiliate Networking
-Requires at least: 5.8
-Tested up to: 6.5.2
-Requires PHP: 7.2
-Stable tag: 1.1.0
+Requires at least: 6.5
+Tested up to: 6.9
+Requires PHP: 7.4
+WC requires at least: 9.0.0
+WC tested up to: 10.4.3
+Stable tag: 1.1.1
 License: GNU/GPL for more info see license.txt included with plugin
 License URI: http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
-== Short Description ==
-Affiliates for WooCommerce is a plugin that allows site owners to create an affiliate marketing program for their online store. The plugin allows affiliates to promote the store and earn a commission on sales made through their unique affiliate links.
+Affiliates for WooCommerce is a plugin that allows site owners to create an affiliate marketing program for their online store.
 
 == Description ==
 
@@ -21,7 +22,7 @@ With Affiliates for WooCommerce, site owners can easily set up an affiliate prog
 
 Site owners have complete control over their affiliate program, including setting commission rates, defining cookie expiration periods, and setting minimum payout thresholds. They can also view reports on affiliate activity, including the number of clicks, impressions, and conversions.
 
-👉 <a href="https://demo.devdiggers.com/woocommerce/woocommerce-affiliates-free/" title="Live Demo">Affiliates for WooCommerce Live Demo</a>
+👉 <a href="https://demo.devdiggers.com/woocommerce-affiliates-free/" title="Live Demo">Affiliates for WooCommerce Live Demo</a>
 👉 <a href="https://devdiggers.com/affiliates-for-woocommerce/" title="Documentation">Affiliates for WooCommerce Documentation</a>
 👉 <a href="https://devdiggers.com/product/woocommerce-affiliates/" title="Premium Version">Affiliates for WooCommerce Premium Version</a>
 👉 <a href="https://devdiggers.com/woocommerce-extensions/" title="WooCommerce Extensions">WooCommerce Extensions</a>
@@ -69,7 +70,7 @@ Site owners have complete control over their affiliate program, including settin
 * Multilingual is supported with the given .pot file in the plugin.
 * And much more...
 
-<p><a href="https://demo.devdiggers.com/woocommerce/woocommerce-affiliates-free/">Check The Live Demo of the Affiliates for WooCommerce Free Version &gt;</a></p>
+<p><a href="https://demo.devdiggers.com/woocommerce-affiliates-free/">Check The Live Demo of the Affiliates for WooCommerce Free Version &gt;</a></p>
 
 ###⚡️ FEATURES OF THE AFFILIATES FOR WOOCOMMERCE PREMIUM VERSION
 
@@ -97,7 +98,7 @@ Site owners have complete control over their affiliate program, including settin
 * Various placholders are provided to use the dynamic data in emails.
 * Configure endpoints and titles of all sections provided on the affiliate dashboard.
 * Advanced analytics and reports are provided.
-* <a href="https://devdiggers.com/product/woocommerce-wallet-management/" target="_blank">WooCommerce Wallet Management plugin</a> can be used to credit the payouts in the affiliate's wallet.
+* <a href="https://devdiggers.com/product/woocommerce-wallet-management/" target="_blank">WooCommerce Wallet plugin</a> can be used to credit the payouts in the affiliate's wallet.
 * Set different commission rates for different affiliates.
 * View the visit user IP address.
 * Configure advanced commission rules for specific products, categories and user roles.
@@ -109,7 +110,7 @@ Site owners have complete control over their affiliate program, including settin
 * Affiliates can enable/disable their email notifications for commissions.
 * And much more...
 
-<p><a href="https://demo.devdiggers.com/woocommerce/woocommerce-affiliates/">Check The Live Demo of the Affiliates for WooCommerce Premium Version &gt;</a></p>
+<p><a href="https://demo.devdiggers.com/woocommerce-affiliates/">Check The Live Demo of the Affiliates for WooCommerce Premium Version &gt;</a></p>
 
 == Installation ==
 
@@ -162,6 +163,10 @@ Visit [Affiliates for WooCommerce Documentation](https://devdiggers.com/affiliat
 For any queries, kindly connect with us from [DevDiggers Contact](https://devdiggers.com/contact/)
 
 == Changelog ==
+
+= 1.1.1 =
+Added compatibility with latest WordPress and WooCommerce.
+Resolved security issues.
 
 = 1.1.0 =
 Added WooCommerce HPOS (High-Performance order storage) compatibility.
