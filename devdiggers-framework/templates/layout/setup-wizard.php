@@ -5,12 +5,15 @@
 
 defined( 'ABSPATH' ) || exit();
 
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template scope variables are local include variables.
+// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only wizard step routing parameter.
 $current_step = isset( $_GET['step'] ) ? sanitize_text_field( wp_unslash( $_GET['step'] ) ) : array_key_first( $steps );
 $step_keys    = array_keys( $steps );
 $step_index   = 1;
 $total_steps  = count( $steps );
 $current_num  = array_search( $current_step, $step_keys, true ) + 1;
 $progress     = ( $current_num / $total_steps ) * 100;
+// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin page routing parameter.
 $dashboard_page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : '';
 ?>
 
@@ -28,13 +31,13 @@ $dashboard_page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GE
                         <circle cx="19" cy="7" r="1.5" fill="white"/>
                     </svg>
                 </div>
-                <span class="ddfw-setup-wizard-header-title"><?php esc_html_e( 'Onboarding', 'loyaltyx-points-and-rewards-for-woocommerce' ); ?></span>
+                <span class="ddfw-setup-wizard-header-title"><?php esc_html_e( 'Onboarding', 'affiliates-for-woocommerce' ); ?></span>
             </div>
             <div class="ddfw-setup-wizard-step-counter">
                 <?php
                 printf(
                     /* translators: 1: current step number, 2: total steps */
-                    esc_html__( 'Step %1$s of %2$s', 'loyaltyx-points-and-rewards-for-woocommerce' ),
+                    esc_html__( 'Step %1$s of %2$s', 'affiliates-for-woocommerce' ),
                     '<span class="ddfw-current-step-number">' . esc_html( $current_num ) . '</span>',
                     esc_html( $total_steps )
                 );
@@ -52,7 +55,9 @@ $dashboard_page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GE
                     <form id="ddfw-setup-wizard-form" method="post">
                         <?php foreach ( $steps as $id => $step ) : ?>
                             <div class="ddfw-setup-wizard-step-content <?php echo $current_step === $id ? '' : 'ddfw-hide'; ?>" data-step="<?php echo esc_attr( $id ); ?>">
-                                <hr class="wp-header-end" />
+                                <?php if ( 'license' === $id ) : ?>
+                                    <hr class="wp-header-end" />
+                                <?php endif; ?>
 
                                 <?php if ( ! empty( $step['title'] ) || ! empty( $step['description'] ) ) : ?>
                                     <div class="ddfw-setup-wizard-step-intro">
@@ -77,9 +82,10 @@ $dashboard_page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GE
 
                                 <div class="ddfw-setup-wizard-actions">
                                     <div class="ddfw-setup-wizard-actions-left">
-                                        <?php if ( array_key_first( $steps ) === $id ) : ?>
-                                            <a href="<?php echo esc_url( admin_url( 'admin.php?page=' . $dashboard_page . '&setup-wizard-skipped=true' ) ); ?>" class="ddfw-setup-wizard-skip"><?php esc_html_e( 'Skip Setup', 'loyaltyx-points-and-rewards-for-woocommerce' ); ?></a>
-                                        <?php else : ?>
+                                        <a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin.php?page=' . $dashboard_page . '&setup-wizard-skipped=true' ), 'ddfw_skip_setup_wizard_' . $plugin_slug ) ); ?>" class="ddfw-setup-wizard-skip"><?php esc_html_e( 'Skip Setup', 'affiliates-for-woocommerce' ); ?></a>
+                                    </div>
+                                    <div class="ddfw-setup-wizard-actions-right">
+                                        <?php if ( array_key_first( $steps ) !== $id ) : ?>
                                             <button type="button" class="ddfw-setup-wizard-prev ddfw-setup-wizard-go-back" data-prev="<?php
                                                 $current_pos = array_search( $id, $step_keys );
                                                 echo esc_attr( $step_keys[ $current_pos - 1 ] );
@@ -87,18 +93,17 @@ $dashboard_page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GE
                                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
                                                     <path d="M10 9V5L3 12L10 19V14.9C15 14.9 18.5 16.5 21 20C20 15 17 10 10 9Z"/>
                                                 </svg>
-                                                <?php esc_html_e( 'Go Back', 'loyaltyx-points-and-rewards-for-woocommerce' ); ?>
+                                                <?php esc_html_e( 'Go Back', 'affiliates-for-woocommerce' ); ?>
                                             </button>
                                         <?php endif; ?>
-                                    </div>
-                                    <div class="ddfw-setup-wizard-actions-right">
+
                                         <?php if ( array_key_last( $steps ) === $id ) : ?>
-                                            <button type="submit" class="button button-primary ddfw-setup-wizard-finish"><?php esc_html_e( 'Finish', 'loyaltyx-points-and-rewards-for-woocommerce' ); ?></button>
+                                            <button type="submit" class="button button-primary ddfw-setup-wizard-finish"><?php esc_html_e( 'Finish', 'affiliates-for-woocommerce' ); ?></button>
                                         <?php else : ?>
                                             <button type="submit" class="button button-primary ddfw-setup-wizard-next" data-next="<?php
                                                 $current_pos = array_search( $id, $step_keys );
                                                 echo esc_attr( $step_keys[ $current_pos + 1 ] );
-                                            ?>"><?php esc_html_e( 'Continue', 'loyaltyx-points-and-rewards-for-woocommerce' ); ?></button>
+                                            ?>"><?php esc_html_e( 'Continue', 'affiliates-for-woocommerce' ); ?></button>
                                         <?php endif; ?>
                                     </div>
                                 </div>
