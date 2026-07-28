@@ -5,11 +5,11 @@
  * Plugin URI: https://devdiggers.com/product/woocommerce-affiliates/?utm_source=plugin_link&utm_medium=upgrade_button&utm_campaign=plugin_upgrade
  * Author: DevDiggers
  * Author URI: https://devdiggers.com/
- * Version: 2.1.1
+ * Version: 2.1.2
  * Text Domain: affiliates-for-woocommerce
  * Domain Path: /i18n
  * WC requires at least: 8.5
- * WC tested up to: 10.8.1
+ * WC tested up to: 10.9.1
  * WP requires at least: 6.0.0
  * WP tested up to: 7.0
  * DevDiggersPrefix: ddwcaf
@@ -23,7 +23,6 @@
 // ddwcaf: Affiliates for WooCommerce.
 
 use DDWCAffiliates\Includes\DDWCAF_File_Handler;
-use DDWCAffiliates\Includes\Admin\DDWCAF_Setup_Wizard;
 
 defined( 'ABSPATH' ) || exit();
 
@@ -91,7 +90,6 @@ if ( ! class_exists( 'DDWCAF_Free_Init' ) ) {
 			} else {
 				require_once DDWCAF_PLUGIN_FILE . 'autoload/autoload.php';
 				new DDWCAF_File_Handler();
-				new DDWCAF_Setup_Wizard();
 
 				// Initialize review notice if framework is available.
 				new \DevDiggers\Framework\Includes\DDFW_Review_Notice( [

@@ -5,11 +5,11 @@ Author: DevDiggers
 Author URI: https://devdiggers.com/
 Tags: Affiliates for WooCommerce, WooCommerce Affiliate Marketing, Affiliate Program, WooCommerce Partner Program, Affiliate Networking
 Requires at least: 6.5
-Tested up to: 7.0
+Tested up to: 7.0.2
 Requires PHP: 7.4
 WC requires at least: 9.0.0
-WC tested up to: 10.8.1
-Stable tag: 2.1.1
+WC tested up to: 10.9.4
+Stable tag: 2.1.2
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 Tags: woocommerce affiliate, affiliate program, affiliate marketing, referral program, affiliate networking
@@ -28,8 +28,8 @@ Most stores have their first affiliate program live within minutes of activation
 
 * [View Free Demo](https://demo.devdiggers.com/woocommerce-affiliates-free/)
 * [View Pro Demo](https://demo.devdiggers.com/woocommerce-affiliates/)
-* [Full Documentation](https://devdiggers.com/affiliates-for-woocommerce/)
-* [Free vs Pro Comparison](https://devdiggers.com/knowledge-base/woocommerce-affiliates-plugin-free-vs-pro/)
+* [Full Documentation](https://docs.devdiggers.com/woocommerce-affiliates/)
+* [Free vs Pro Comparison](https://devdiggers.com/product/woocommerce-affiliates/#free-vs-pro/)
 * [Upgrade to Pro](https://devdiggers.com/product/woocommerce-affiliates/)
 
 ---
@@ -245,7 +245,7 @@ No. Everything is set through labeled admin fields. The registration page uses a
  
 = Where can I get help? =
  
-Free version questions: post in the support forum here on WordPress.org. Full documentation: [devdiggers.com/affiliates-for-woocommerce/](https://devdiggers.com/affiliates-for-woocommerce/). Pro license holders get direct priority support from the DevDiggers team.
+Free version questions: post in the support forum here on WordPress.org. Full documentation: [docs.devdiggers.com/woocommerce-affiliates/](https://docs.devdiggers.com/woocommerce-affiliates/). Pro license holders get direct priority support from the DevDiggers team.
 
 == Screenshots ==
 
@@ -267,9 +267,11 @@ Free version questions: post in the support forum here on WordPress.org. Full do
 
 == Changelog ==
 
+= 2.1.2 =
+* Fix fatal error occured in the plugin dashboard.
+
 = 2.1.1 =
 * Updated the framework to make the plugin faster and more stable.
-* Fix fatal error occured in manage affiliate page.
 
 = 2.1.0 =
 * Added the plugin setup wizard for a smoother onboarding experience.
