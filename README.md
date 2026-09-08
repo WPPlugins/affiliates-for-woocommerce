@@ -13,7 +13,7 @@
   * `Tested up to: 11.0.1`
 
 **Requires PHP**: `7.4`
-**Stable tag**: `2.1.3`
+**Stable tag**: `2.2.0`
 **License**: `GPL v3.0`
 
 ## Description
@@ -168,6 +168,13 @@ npm run build
 [Documentation](https://docs.devdiggers.com/woocommerce-affiliates/) | [Support forum](https://wordpress.org/support/plugin/affiliates-for-woocommerce/) | [Contact DevDiggers](https://devdiggers.com/contact/)
 
 ## Changelog
+
+**= 2.2.0 =**
+* Added Pro previews across the configuration screens so you can see what the Pro version does before deciding: lifetime commissions, subscription renewal commissions, referral fraud prevention, the affiliate leaderboard, automatic payouts, PayPal Payouts and Stripe Connect.
+* Added Stripe Connect to the withdrawal methods list, and noted on the PayPal row that automatic payouts are a Pro feature.
+* Moved the affiliate leaderboard settings to the General tab. The Shortcodes tab now only holds the leaderboard shortcode itself, alongside the other shortcodes.
+* Made the default "How will you promote our site?" options translatable, along with the confirmation shown when removing a row in the admin.
+* Tested with WordPress 7.1 and WooCommerce 11.0.1.
 
 **= 2.1.3 =**
 * Fixed a fatal error that could occur when another DevDiggers plugin was active at the same time.

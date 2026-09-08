@@ -9,7 +9,7 @@ Tested up to: 7.1
 Requires PHP: 7.4
 WC requires at least: 9.0.0
 WC tested up to: 11.0.1
-Stable tag: 2.1.3
+Stable tag: 2.2.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -356,6 +356,13 @@ To build from source:
 
 == Changelog ==
 
+= 2.2.0 =
+* Added Pro previews across the configuration screens so you can see what the Pro version does before deciding: lifetime commissions, subscription renewal commissions, referral fraud prevention, the affiliate leaderboard, automatic payouts, PayPal Payouts and Stripe Connect.
+* Added Stripe Connect to the withdrawal methods list, and noted on the PayPal row that automatic payouts are a Pro feature.
+* Moved the affiliate leaderboard settings to the General tab. The Shortcodes tab now only holds the leaderboard shortcode itself, alongside the other shortcodes.
+* Made the default "How will you promote our site?" options translatable, along with the confirmation shown when removing a row in the admin.
+* Tested with WordPress 7.1 and WooCommerce 11.0.1.
+
 = 2.1.3 =
 * Fixed a fatal error that could occur when another DevDiggers plugin was active at the same time. Both plugins can now load together without conflict.
 * Fixed the Documentation link on the Plugins screen, which pointed at a page that no longer existed.
@@ -411,6 +418,9 @@ To build from source:
 * Initial release.
 
 == Upgrade Notice ==
+
+= 2.2.0 =
+Adds Pro previews for lifetime commissions, the affiliate leaderboard, and automatic PayPal and Stripe payouts. Moves the leaderboard settings to the General tab and makes several remaining strings translatable.
 
 = 2.1.3 =
 Fixes a fatal error when another DevDiggers plugin is active alongside this one. Adds WordPress 7.1 and WooCommerce 11.0.1 compatibility. Recommended for all users.
