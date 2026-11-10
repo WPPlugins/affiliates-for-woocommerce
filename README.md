@@ -10,10 +10,10 @@
 
 **WooCommerce**
   * `Requires at least: 9.0.0`
-  * `Tested up to: 11.0.1`
+  * `Tested up to: 11.2`
 
 **Requires PHP**: `7.4`
-**Stable tag**: `2.2.0`
+**Stable tag**: `2.4.0`
 **License**: `GPL v3.0`
 
 ## Description
@@ -23,6 +23,8 @@
 Everything runs inside WordPress. No external affiliate network takes a cut of each sale, and there is no monthly platform fee on top of what you already pay your affiliates.
 
 Affiliates get their own dashboard inside the WooCommerce My Account page, so they can check earnings, build referral links, and enter payout details without emailing you.
+
+**Live Demo:** [Free demo](https://demo.devdiggers.com/woocommerce-affiliates-free/) | [Pro demo](https://demo.devdiggers.com/woocommerce-affiliates/)
 
 [Watch the plugin overview](https://youtu.be/rVReXAa54YU)
 
@@ -86,7 +88,8 @@ Affiliates get their own dashboard inside the WooCommerce My Account page, so th
 
 * Affiliates list with status control and per affiliate earnings summary
 * Single affiliate screen with full profile and commission history
-* Commission log across all affiliates with filters
+* Dashboard with earnings, sales, visits, conversion rate and payouts, each compared with the previous period
+* Commission log across all affiliates with filters and a count on each status tab
 * Visit log with referral source URLs
 * Top products report
 
@@ -133,13 +136,15 @@ The free version covers a single global commission rate and manual payouts. Pro 
 * One click sharing to 10+ networks, Pinterest ready uploads, default share titles and messages
 * Custom registration fields (text, select, radio, checkbox, textarea)
 * Control which profile fields affiliates may edit, and require terms acceptance at signup
-* Self referral blocking
+* Self referral checks on the buyer's email, IP address, browser and billing details, with doubtful commissions held as Flagged for Review
+* New customers only, no commission on free orders, a minimum order total, and blocked emails, domains and IP addresses
+* A Fraud report listing the affiliates and orders the checks caught
 * Visit debounce time, and control over whether a newer referral link overwrites an existing cookie
 * Clear the referral cookie after purchase
 * CAPTCHA on the signup form via the [WooCommerce Advanced CAPTCHA](https://devdiggers.com/product/woocommerce-advanced-captcha/) plugin by DevDiggers, sold separately
 * Automated emails for registration, approval, and commission updates
-* Charts for earnings, visits, and conversions with month on month comparison
-* Top products report filtered by affiliate
+* Reports page: referral sales, commission, orders, visits and conversion rate for any date range, compared with the previous period or last year
+* Top affiliates, products, traffic sources, landing pages and payout methods, each with CSV export, plus a busiest times heatmap
 * Custom URL endpoints and titles for each dashboard section and the My Account tab
 
 [Pro demo](https://demo.devdiggers.com/woocommerce-affiliates/) | [Free vs Pro comparison](https://devdiggers.com/product/woocommerce-affiliates/#free-vs-pro)
@@ -168,6 +173,25 @@ npm run build
 [Documentation](https://docs.devdiggers.com/woocommerce-affiliates/) | [Support forum](https://wordpress.org/support/plugin/affiliates-for-woocommerce/) | [Contact DevDiggers](https://devdiggers.com/contact/)
 
 ## Changelog
+
+**= 2.4.0 =**
+* Improved the Dashboard so its figures match the Pro Reports page. Refunded commission no longer counts as earnings, and each card now shows the previous period's figure.
+* Improved the Dashboard conversion rate and average commission cards, which now compare with the previous period too.
+* Improved Dashboard speed. It runs a few queries instead of fifty and keeps its figures until a commission, payout or visit changes.
+* Fixed the store revenue line on the Dashboard chart dipping below zero on days with a refund.
+* Added counts to the status tabs on the Commissions, Payouts and Visits lists.
+* Added a clear empty state to every admin list, with its own message when a search or filter matches nothing.
+* Added database indexes on visit, commission and payout dates and affiliates, so lists and the Dashboard stay fast on large stores. They are added automatically on update.
+* Improved money formatting on the affiliate charts in admin, which now follow the store's currency position and separators.
+* Updated the status badge colours to match the other DevDiggers plugins.
+* Fixed the Commissions, Visits and Payouts date filters leaving out the last day of the range.
+* Fixed the Automatic Withdrawal payout reference showing as a raw key in the Payouts list.
+* Fixed JavaScript errors on the Affiliates admin screens that stopped WordPress audio and video players from loading.
+* Fixed typos in list headings and empty list messages.
+* Added Pro previews of the Fraud report and the Fraud Prevention settings, and refreshed the Reports preview to show the new Pro Reports page.
+* Moved the fraud prevention Pro preview from the Referrals tab to its own Fraud Prevention tab.
+* Updated the bundled DevDiggers framework to 1.2.0.
+* Tested with WordPress 7.1 and WooCommerce 11.2.
 
 **= 2.3.0 =**
 * Upgraded to DevDiggers Framework 1.1.0: admin screens now open instantly without a full page reload, with skeleton placeholders while a screen loads.

@@ -130,6 +130,8 @@ if ( ! class_exists( 'DDWCAF_Visit_Helper' ) ) {
 			}
 			if ( ! empty( $end_date ) ) {
 				$end_date   = str_replace( 'T', ' ', $end_date );
+				// A day picked in the filter runs to its end, not to its first second.
+				$end_date   = 10 === strlen( $end_date ) ? $end_date . ' 23:59:59' : $end_date;
 				$conditions .= $this->wpdb->prepare( " AND visits.date<=%s", $end_date );
 			}
 			if ( ! empty( $search ) ) {
@@ -192,7 +194,7 @@ if ( ! class_exists( 'DDWCAF_Visit_Helper' ) ) {
 		 */
 		public function ddwcaf_get_conversion_details( $args ) {
 			$conditions = $this->ddwcaf_prepare_where_conditions_for_visits( $args );
-			$response   = $this->wpdb->get_row( "SELECT SUM( CASE WHEN visits.order_id IS NOT NULL THEN 1 ELSE 0 END ) / COUNT( visits.id ) * 100 AS conversion_rate, SUM( CASE WHEN visits.order_id IS NOT NULL THEN 1 ELSE 0 END ) as customers_count FROM {$this->wpdb->ddwcaf_visits} as visits LEFT JOIN {$this->wpdb->users} as users ON visits.affiliate_id=users.ID WHERE 1=1 $conditions", ARRAY_A );
+			$response   = $this->wpdb->get_row( "SELECT COALESCE( SUM( CASE WHEN visits.order_id IS NOT NULL THEN 1 ELSE 0 END ) * 100.0 / NULLIF( COUNT( visits.id ), 0 ), 0 ) AS conversion_rate, SUM( CASE WHEN visits.order_id IS NOT NULL THEN 1 ELSE 0 END ) as customers_count FROM {$this->wpdb->ddwcaf_visits} as visits LEFT JOIN {$this->wpdb->users} as users ON visits.affiliate_id=users.ID WHERE 1=1 $conditions", ARRAY_A );
 
 			return apply_filters( 'ddwcaf_modify_conversion_details', $response, $args );
 		}
