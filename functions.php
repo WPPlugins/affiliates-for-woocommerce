@@ -5,13 +5,14 @@
  * Plugin URI: https://devdiggers.com/product/woocommerce-affiliates/?utm_source=plugin_link&utm_medium=upgrade_button&utm_campaign=plugin_upgrade
  * Author: DevDiggers
  * Author URI: https://devdiggers.com/
- * Version: 2.4.0
+ * Version: 2.5.0
+ * Requires at least: 6.9
+ * Requires PHP: 7.4
  * Text Domain: affiliates-for-woocommerce
  * Domain Path: /i18n
  * WC requires at least: 9.0.0
  * WC tested up to: 11.2
- * WP requires at least: 6.5
- * WP tested up to: 7.1
+ * WP tested up to: 7.2
  * DevDiggersPrefix: ddwcaf
  * Requires Plugins: woocommerce
  * License: GNU General Public License v3.0
